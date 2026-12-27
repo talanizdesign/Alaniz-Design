@@ -1,0 +1,16 @@
+{
+  // Cloudflare Workers setup: static pages plus the contact form at /api/contact
+  "name": "alaniz-design",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // RESEND_API_KEY is a secret: add it in Cloudflare, never here
+  "vars": {
+    "CONTACT_FROM": "Alaniz Design <form@alanizdesign.com>",
+    "CONTACT_TO": "hello@alanizdesign.com"
+  }
+}
