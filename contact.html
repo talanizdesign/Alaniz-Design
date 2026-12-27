@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Alaniz Design</title>
+<meta name="description" content="Have a product challenge in mind? Tell me about it.">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/logo/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon.ico?v=2" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css?v=29">
+<style>
+  body{background:#fff}
+  main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+  .say{flex:1;padding:130px var(--m) 40px;display:flex;align-items:center}
+  .say .in{width:100%;max-width:1200px;margin:0 auto}
+  .say .k{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--n700)}
+  .sentence{margin:36px 0 0;font-size:clamp(22px,2.2vw,32px);line-height:1.45;letter-spacing:-.04em;font-weight:500;color:var(--n900)}
+  .sentence input,.sentence textarea{font:inherit;letter-spacing:inherit;color:#4073CC;caret-color:#4073CC;background:transparent;border:0;outline:0;padding:0 2px;border-radius:0;
+    border-bottom:1.5px solid rgba(33,31,28,.22);min-width:3ch;transition:border-color .25s}
+  .sentence input::placeholder,.sentence textarea::placeholder{color:rgba(33,31,28,.28)}
+  .sentence input:focus,.sentence textarea:focus{border-color:var(--n900)}
+  .sentence input::-webkit-contacts-auto-fill-button,.sentence input::-webkit-credentials-auto-fill-button{visibility:hidden;display:none!important;pointer-events:none;position:absolute;right:0;width:0}
+  .sentence input:-webkit-autofill,.sentence input:-webkit-autofill:focus{-webkit-text-fill-color:#4073CC;-webkit-box-shadow:0 0 0 1000px transparent inset;transition:background-color 9999s}
+  .sentence input:focus,.sentence textarea:focus{border-color:#4073CC}
+  /* visitor text is smaller than the sentence around it */
+  .sentence input,.sentence textarea{font-size:1em;vertical-align:baseline}
+  .sentence textarea{line-height:1.45}
+  /* fixed-size gaps, so the sentence never moves while typing */
+  #f-name{width:8em} #f-mail{width:11em}
+  @media (max-width:760px){ #f-mail{width:100%} } .sentence input{max-width:100%;text-overflow:ellipsis}
+  .sentence textarea{height:2.7em!important;overflow-y:auto}
+  .sentence textarea{display:block;width:100%;resize:none;overflow:hidden;line-height:1.3;margin:.12em 0 .08em;min-height:1.3em}
+  .sentence .bad{border-color:#C9473A}
+  .send{position:relative;max-width:1200px;margin:0 auto;border-top:1px solid rgba(33,31,28,.12);padding:34px 0 0;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:24px 40px;pointer-events:none}
+  .send > *{pointer-events:auto}
+  .send .note{margin:0;font-size:14px;line-height:1.5;color:var(--n700);max-width:52ch;position:relative;padding:16px 22px;border-radius:22px;
+    background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.25));
+    -webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);
+    border:1px solid rgba(255,255,255,.7);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 10px 30px -14px rgba(33,31,28,.3),0 0 0 .5px rgba(33,31,28,.08)}
+  .send .note a{color:inherit}
+  .send .go{font:inherit;font-size:18px;font-weight:500;cursor:pointer;border:0;border-radius:999px;padding:20px 34px;display:inline-flex;align-items:center;gap:12px;background:var(--n900);color:#fff;transition:transform .2s,opacity .2s}
+  .send .go:hover{transform:translateY(-2px)}
+  .send .go .ar{transition:transform .25s}
+  .send .go:hover .ar{transform:translateX(4px)}
+  .send .go[disabled]{opacity:.5;cursor:default}
+  .err{min-height:22px;margin:18px 0 0;font-size:15px;color:#C9473A}
+  .dotband{position:relative;flex:none;min-height:clamp(190px,26vh,260px);width:100%;padding:0 var(--m)}
+  .say.sent ~ .dotband .send{visibility:hidden}
+  .dotband canvas{position:absolute;inset:0;width:100%;height:100%}
+  .thanks{display:none}
+  .say.sent form{display:none}
+  .say.sent .thanks{display:block;animation:up .6s ease both}
+  .thanks h2{margin:36px 0 0;font-size:clamp(40px,5.4vw,84px);line-height:1.02;letter-spacing:-.045em;font-weight:500;max-width:16ch}
+  .thanks p{margin:24px 0 0;font-size:19px;color:var(--n700)}
+  .thanks button{margin-top:36px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:none;border:0;padding:0;cursor:pointer;color:var(--n900);text-decoration:underline;text-underline-offset:4px}
+  @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @media (max-width:760px){ .say{padding:110px var(--m) 24px} .sentence{font-size:24px;line-height:1.5} .send .go{width:100%;justify-content:center} }
+  @media (prefers-reduced-motion:reduce){ .say.sent .thanks{animation:none} }
+
+  /* glass card concept */
+  .say{position:relative;overflow:hidden;padding:120px var(--m) 80px}
+  .say canvas{position:absolute;top:84px;left:0;right:0;bottom:0;width:100%;height:calc(100% - 84px)}
+  .say .card{position:relative;width:100%;max-width:880px;margin:0 auto;padding:clamp(28px,3.4vw,52px);border-radius:40px;
+    background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.22));
+    -webkit-backdrop-filter:blur(6px) saturate(1.7);backdrop-filter:blur(6px) saturate(1.7);
+    border:1px solid rgba(255,255,255,.75);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 40px 90px -40px rgba(33,31,28,.35),0 0 0 .5px rgba(33,31,28,.08)}
+  .say .card .send{border-top:1px solid rgba(33,31,28,.1);max-width:none}
+  .say .card .send .note{background:none;border:0;box-shadow:none;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .say .card .sentence{margin-top:28px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .send .go.busy{pointer-events:none}
+  .send .go .spin{display:none;width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite}
+  .send .go.busy .spin{display:inline-block} .send .go.busy .ar{display:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .tick{width:64px;height:64px;margin-top:32px}
+  .tick svg{width:100%;height:100%;fill:none;stroke:#4073CC;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  .tick circle{stroke-dasharray:151;stroke-dashoffset:151;animation:draw .7s .1s ease forwards}
+  .tick path{stroke-dasharray:36;stroke-dashoffset:36;animation:draw .4s .7s ease forwards}
+  .say.mailto .tick svg{stroke:var(--n700)}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .thanks .state{margin:28px 0 0}
+  .thanks h2{margin-top:14px!important}
+  .thanks blockquote{margin:28px 0 0;padding:18px 22px;border-left:2px solid #4073CC;background:rgba(64,115,204,.06);border-radius:0 14px 14px 0;font-size:17px;line-height:1.5;color:var(--n900);max-width:60ch}
+  .thanks blockquote:empty{display:none}
+  @media (prefers-reduced-motion:reduce){ .tick circle,.tick path{animation:none;stroke-dashoffset:0} .send .go .spin{animation:none} }
+
+  /* tidier card */
+  .say{padding-bottom:64px}
+  .hi{margin:0;font-weight:500;letter-spacing:-.045em;line-height:1.05;font-size:clamp(32px,3.4vw,48px)}
+  .row label{color:var(--n700)}
+  .row input,.row textarea{display:block;width:100%;min-width:0;margin:0;padding:0;border:0;outline:0;border-radius:0;background:transparent;resize:none;font:inherit;letter-spacing:inherit;color:#4073CC;caret-color:#4073CC}
+  .row input::placeholder,.row textarea::placeholder{color:rgba(33,31,28,.34)}
+  .row input::-webkit-contacts-auto-fill-button,.row input::-webkit-credentials-auto-fill-button{visibility:hidden;display:none!important;position:absolute;width:0}
+  .row input:-webkit-autofill{-webkit-text-fill-color:#4073CC;transition:background-color 9999s}
+  .say .card .send{border:0;padding:0;margin-top:28px;align-items:center;flex-wrap:nowrap}
+  .say .err{margin:14px 0 0}
+  .say.sent .hi{display:none}
+  .row #f-name,.row #f-mail{width:100%}
+  .send .go{white-space:nowrap;flex:none}
+  /* B: small labels above soft fields */
+  .vB .rows{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .vB .row{padding:16px 20px 18px;border-radius:20px;background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 1px rgba(33,31,28,.1);transition:box-shadow .25s,background .25s}
+  .vB .row.msg{grid-column:1/-1}
+  .vB .row label{display:block;font-size:14px;line-height:1.4;margin-bottom:4px}
+  .vB .row input,.vB .row textarea{font-size:20px;line-height:1.4;letter-spacing:-.02em}
+  .vB .row:focus-within{background:#fff;box-shadow:inset 0 0 0 1.5px #4073CC}
+  .vB .row:has(.bad){box-shadow:inset 0 0 0 1.5px #C9473A}
+  .vB .card{max-width:800px}
+  @media (max-width:760px){
+    .say .card{padding:28px 24px;border-radius:32px}
+    .vB .rows{grid-template-columns:1fr}
+    .say .card .send{flex-direction:column;align-items:stretch;gap:20px}
+  }
+</style>
+</head>
+<body class="vB">
+
+<header id="hdr">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Alaniz Design, home"><img src="assets/logo/mark.svg" alt="" width="22" height="22"><span>Alaniz Design</span></a>
+    <button class="menu-btn mono" aria-expanded="false" aria-controls="nav-list">Menu</button>
+    <ul id="nav-list">
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="cta-mini" aria-current="page">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="say" id="say" aria-labelledby="say-title">
+    <canvas data-field="contact" aria-hidden="true"></canvas>
+    <div class="in card">
+      <form id="form" novalidate>
+        <h1 class="hi" id="say-title">Hi Alaniz Design,</h1>
+        <div class="rows">
+          <div class="row"><label for="f-name">this is</label><input id="f-name" name="name" autocomplete="name" placeholder="your name" required></div>
+          <div class="row"><label for="f-mail">my email is</label><input id="f-mail" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+          <div class="row msg"><label for="f-msg">and I want to contact you for</label><textarea id="f-msg" name="message" rows="3" placeholder="a new product, a redesign, a workshop…" required></textarea></div>
+        </div>
+        <input type="hidden" name="topic" id="f-topic">
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="err" id="err" role="alert"></p>
+        <div class="send">
+          <p class="note">I'll only use your details to reply to you (<a href="privacy.html">privacy</a>). Prefer email? <a href="mailto:hello@alanizdesign.com">hello@alanizdesign.com</a></p>
+          <button class="go" type="submit" form="form"><span class="lbl">Send message</span> <span class="ar">→</span><span class="spin" aria-hidden="true"></span></button>
+        </div>
+      </form>
+      <div class="thanks" aria-live="polite" tabindex="-1">
+        <div class="tick" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7.5 7.5L37 19"/></svg></div>
+        <p class="k state" id="thanks-k">Message sent</p>
+        <h2 id="thanks-title">Thank you.</h2>
+        <p id="thanks-text">I've got your message and I'll get back to you soon.</p>
+        <blockquote id="thanks-quote"></blockquote>
+        <button type="button" id="again">Send another message</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="ft">
+    <p class="tl">Designing<br>better futures.</p>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/teresa-alaniz" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://theemotionbrief.substack.com/" target="_blank" rel="noopener">The Emotion Brief</a></li>
+      <li><a href="https://getawa.app" target="_blank" rel="noopener">Awa</a></li>
+    </ul>
+  </div>
+  <div class="fb">
+    <a class="brand stack" href="index.html" aria-label="Alaniz Design, home"><img src="assets/logo/mark.svg" alt="" width="34" height="34"><span>Alaniz<em>Design</em></span></a>
+    <div class="lg"><span>© <span data-year>2026</span> Alaniz Design · KvK 42219595</span><a href="privacy.html">Privacy</a></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const sec = document.getElementById('say'), form = document.getElementById('form'), err = document.getElementById('err');
+  const topic = new URLSearchParams(location.search).get('topic'); if (topic) document.getElementById('f-topic').value = topic;
+  form.addEventListener('input', e => { e.target.classList.remove('bad'); });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = form.name.value.trim(), msg = form.message.value.trim(), mail = form.email, miss = [];
+    if (!name) { miss.push('your name'); form.name.classList.add('bad'); }
+    if (!msg) { miss.push('what you would like to talk about'); form.message.classList.add('bad'); }
+    if (!mail.value.trim() || !mail.checkValidity()) { miss.push('an email I can reply to'); mail.classList.add('bad'); }
+    if (miss.length) { err.textContent = 'Please add ' + miss.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.'; return; }
+    err.textContent = '';
+    if (form.website.value) return;
+    const btn = document.querySelector('.go'), lbl = btn.querySelector('.lbl');
+    btn.disabled = true; btn.classList.add('busy'); lbl.textContent = 'Sending…';
+    const data = Object.fromEntries(new FormData(form));
+    const first = name.split(' ')[0], esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    let status = 0;
+    try { const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); status = r.status; } catch (_) { status = -1; }
+    btn.disabled = false; btn.classList.remove('busy'); lbl.textContent = 'Send message';
+    const show = (k, title, text) => {
+      document.getElementById('thanks-k').textContent = k;
+      document.getElementById('thanks-title').textContent = title;
+      document.getElementById('thanks-text').innerHTML = text;
+      document.getElementById('thanks-quote').textContent = msg;
+      sec.classList.add('sent'); document.querySelector('.thanks').focus({ preventScroll: true });
+    };
+    if (status >= 200 && status < 300) {
+      sec.classList.remove('mailto');
+      show('Message sent', `Thank you, ${first}.`, `I've got your message and I'll reply to <strong>${esc(mail.value)}</strong> soon.`);
+    } else if (status === 404 || status === 405 || status === -1) {
+      // no sending service yet (or offline): hand the message to the visitor's email app
+      const subj = { startups: 'AI-native startup', product: 'Product project', emotion: 'Emotion' }[data.topic] || 'Hello';
+      location.href = `mailto:hello@alanizdesign.com?subject=${encodeURIComponent(subj + ' · ' + name)}&body=${encodeURIComponent(`Hi Alaniz Design,\n\n${msg}\n\n${name}\n${mail.value}`)}`;
+      sec.classList.add('mailto');
+      show('Almost there', `One more step, ${first}.`, 'Your email app has opened with your message ready. Press send there and it will reach me.');
+    } else {
+      err.innerHTML = 'Sorry, something went wrong and your message wasn\'t sent. Please try again, or write to <a href="mailto:hello@alanizdesign.com">hello@alanizdesign.com</a>.';
+    }
+  });
+  document.getElementById('again').addEventListener('click', () => { form.reset(); if (topic) document.getElementById('f-topic').value = topic; sec.classList.remove('sent', 'mailto'); form.name.focus(); });
+})();
+</script>
+<script src="assets/site.js?v=25"></script>
+</body>
+</html>

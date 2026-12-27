@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Alaniz Design</title>
+<meta name="description" content="Teresa Alaniz, founder of Alaniz Design: product designer with 15+ years across design systems, product design and emotion-driven innovation.">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/logo/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon.ico?v=2" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css?v=29">
+<style>
+  .about .txt{max-width:760px}
+  .ab-sec{padding:0 var(--m);margin:140px auto 0;max-width:1440px}
+  .ab-sec h2{margin:0 0 36px;font-size:clamp(34px,4vw,62px);line-height:1;letter-spacing:-.04em;font-weight:500;max-width:18ch}
+  .xp{list-style:none;margin:0;padding:0;border-top:1px solid rgba(33,31,28,.14)}
+  .xp li{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:baseline;padding:32px 0;border-bottom:1px solid rgba(33,31,28,.14)}
+  .xp h3{margin:0;font-size:clamp(21px,1.9vw,28px);line-height:1.2;letter-spacing:-.025em;font-weight:500;display:flex;align-items:baseline;gap:14px;text-wrap:balance}
+  .xp h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--xc);flex:none;transform:translateY(-2px)}
+  .xp p{margin:0;font-size:17px;line-height:1.5;color:var(--n700);max-width:58ch}
+  .xp a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+  .creds{margin:32px 0 0;font-size:16px;line-height:1.55;color:var(--n700);max-width:70ch}
+  @media (max-width:760px){ .xp li{grid-template-columns:1fr;gap:10px;padding:26px 0} .xp p{padding-left:24px} .ab-sec{margin-top:100px} }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Alaniz Design, home"><img src="assets/logo/mark.svg" alt="" width="22" height="22"><span>Alaniz Design</span></a>
+    <button class="menu-btn mono" aria-expanded="false" aria-controls="nav-list">Menu</button>
+    <ul id="nav-list">
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html" aria-current="page">About</a></li>
+      <li><a href="contact.html" class="cta-mini">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero hero--page hero--wide" aria-labelledby="page-title">
+    <canvas data-field="hero" data-motif="one" aria-hidden="true"></canvas>
+    <div class="spacer"></div>
+    <div class="grid bottom">
+      <p class="crumb mono rv">About</p>
+      <h1 id="page-title" class="rv">I design products, and I help build them.</h1>
+    </div>
+  </section>
+
+  <div class="about" style="margin-top:40px">
+    <figure class="portrait photo rv">
+      <img src="assets/teresa-alaniz.jpg" width="986" height="1080" alt="Teresa Alaniz, founder of Alaniz Design, seated at a table in a black blazer">
+    </figure>
+    <div class="txt rv">
+      <div class="who"><strong>Teresa Alaniz</strong><span class="mono muted">Founder of Alaniz Design</span></div>
+      <div class="bio">
+        <p>I'm Teresa Alaniz. For more than 15 years, I've designed digital products across B2B software, industrial touchscreen interfaces, mobile and web. Today, I combine product design with AI-enabled workflows, working from early concepts and user experiences through design systems and implementation.</p>
+      </div>
+      <div class="btns">
+        <a class="btn btn-ink" href="contact.html">Let's talk <span class="ar">→</span></a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/teresa-alaniz" target="_blank" rel="noopener">Connect on LinkedIn <span class="ar">↗</span></a>
+      </div>
+    </div>
+  </div>
+
+  <section class="ab-sec rv" aria-labelledby="xp-title">
+    <h2 id="xp-title">Some of the work I've led</h2>
+    <ul class="xp">
+      <li style="--xc:var(--calm)"><h3><span>A product redesigned without a design-to-development handoff.</span></h3><p>For an AI-native startup working across Amsterdam, Delhi and California. I designed directly in code using Claude and collaborated with developers through GitHub.</p></li>
+      <li style="--xc:var(--delight)"><h3><span><a href="https://getawa.app" target="_blank" rel="noopener">Awa</a>: What if you could see how your apps make you feel?</span></h3><p>My own iOS app, developed from my research into emotions. I designed and built it using AI-assisted workflows. Currently in testing.</p></li>
+      <li style="--xc:var(--trust)"><h3><span>One design system, five products, 31 user roles.</span></h3><p>A shared design system for a €12 billion food packaging multinational, spanning mobile, web and touchscreen products.</p></li>
+      <li style="--xc:var(--calm)"><h3><span>From supermarket aisle to developer handoff in four weeks.</span></h3><p>A self-shopping app for an Italian leader in barcode scanning. Now shipped.</p></li>
+      <li style="--xc:var(--delight)"><h3><span>Red Dot: Best of the Best 2024.</span></h3><p>A touchscreen interface for an Italian industrial manufacturer, shaped by field research in Italy and China. Recognised with the highest distinction in the Red Dot Design Award.</p></li>
+    </ul>
+    <p class="creds">Author of <em>Emotion-Driven Innovation</em> (Springer, 2024). PhD in Management Engineering. Former design professor. I work in English, Spanish and Italian.</p>
+  </section>
+
+  <section class="contact" aria-labelledby="contact-title" style="margin-top:120px">
+    <canvas data-field="contact" aria-hidden="true"></canvas>
+    <div class="grid">
+      <span class="k mono" data-keepclear>Contact</span>
+      <h2 id="contact-title" data-keepclear>Have a product challenge in mind?</h2>
+      <div class="act" data-keepclear>
+        <a class="btn btn-ink btn-lg" href="contact.html">Get in touch <span class="ar">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="ft">
+    <p class="tl">Designing<br>better futures.</p>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/teresa-alaniz" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://theemotionbrief.substack.com/" target="_blank" rel="noopener">The Emotion Brief</a></li>
+      <li><a href="https://getawa.app" target="_blank" rel="noopener">Awa</a></li>
+    </ul>
+  </div>
+  <div class="fb">
+    <a class="brand stack" href="index.html" aria-label="Alaniz Design, home"><img src="assets/logo/mark.svg" alt="" width="34" height="34"><span>Alaniz<em>Design</em></span></a>
+    <div class="lg"><span>© <span data-year>2026</span> Alaniz Design · KvK 42219595</span><a href="privacy.html">Privacy</a></div>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=25"></script>
+</body>
+</html>

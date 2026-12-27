@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The business value of designing for emotion · Alaniz Design</title>
+<meta name="description" content="When other products offer similar functionality, what makes people choose one, trust it and keep using it? Why emotional experience matters for product teams.">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/logo/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon.ico?v=2" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css?v=29">
+<style>
+  .art-page{--c:var(--delight);--c-deep:#AD5047}
+  .art-page .hero h1{max-width:15ch;font-size:clamp(52px,7.6vw,132px)}
+  .art-page .meta{grid-column:1/13;margin-top:28px;display:flex;gap:18px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--n700)}
+  .art-page .meta span+span::before{content:"·";margin-right:18px}
+
+  /* reading progress + back pill, always on screen */
+  .progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--delight);z-index:30}
+  .back{position:fixed;left:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:25;display:inline-flex;align-items:center;gap:10px;
+    padding:12px 20px 12px 12px;border-radius:999px;font-size:15px;font-weight:500;color:var(--n900);text-decoration:none;
+    background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.14));
+    backdrop-filter:blur(14px) saturate(1.9) brightness(1.06);-webkit-backdrop-filter:blur(14px) saturate(1.9) brightness(1.06);
+    border:1px solid rgba(255,255,255,.55);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.25),inset 0 0 18px rgba(255,255,255,.25),0 10px 30px -12px rgba(33,31,28,.35),0 0 0 .5px rgba(33,31,28,.08);
+    opacity:0;transform:translateY(14px);pointer-events:none;
+    transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+  .back.show{opacity:1;transform:none;pointer-events:auto}
+  .back.show:hover{transform:translateY(-2px)}
+  .back::before{content:"";position:absolute;inset:1px 1px 50% 1px;border-radius:999px 999px 40px 40px;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0))}
+  .back i{position:relative;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:16px;color:var(--c-deep);
+    background:linear-gradient(160deg,rgba(255,228,214,.85),rgba(255,158,125,.35));box-shadow:inset 0 1px 1px rgba(255,255,255,.8);transition:transform .25s}
+  .back:hover{box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 0 18px rgba(255,255,255,.3),0 16px 36px -12px rgba(173,80,71,.45),0 0 0 .5px rgba(173,80,71,.2)}
+  .back:hover i{transform:translateX(-3px)}
+  .back.dark{color:#fff;border-color:rgba(255,255,255,.28);background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.05))}
+  .back.dark::before{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0))}
+
+  /* layout: sticky contents on the left, the story on the right */
+  .read{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 clamp(40px,6vw,110px);padding:0 var(--m);margin:110px auto 0;max-width:1320px}
+  .toc{position:fixed;top:130px;left:max(var(--m),calc((100vw - 1320px) / 2 + var(--m)));width:220px;z-index:5;transition:opacity .35s}
+  .toc.hide{opacity:0;pointer-events:none}
+  .toc .mono{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--n700);margin-bottom:16px}
+  .toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+  .toc a{display:flex;align-items:center;gap:12px;padding:7px 0;font-size:14.5px;color:#9A928A;text-decoration:none;transition:color .25s}
+  .toc a::before{content:"";width:7px;height:7px;border-radius:50%;background:#D6CFC7;flex:none;transition:transform .3s,background .3s}
+  .toc a:hover{color:var(--n900)}
+  .toc a.on{color:var(--n900)} .toc a.on::before{background:var(--delight);transform:scale(1.6)}
+  .story{min-width:0}
+  .story > .blk > p, .story > .blk > h2{max-width:780px}
+  .blk h2{max-width:20ch!important}
+  .blk{padding:0 0 110px;scroll-margin-top:110px}
+  .blk .k{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c-deep);margin-bottom:18px}
+  .blk h2{margin:0 0 30px;font-size:clamp(34px,4vw,62px);line-height:1;letter-spacing:-.04em;font-weight:500;max-width:17ch}
+  .blk p{margin:0 0 20px;font-size:clamp(17px,1.32vw,20px);line-height:1.62}
+  .art-page .lead{grid-column:1/13;margin:26px 0 0;max-width:30ch;font-size:clamp(20px,2vw,30px);line-height:1.25;letter-spacing:-.02em;color:var(--n700)}
+  #start .sits{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .blk p.big{font-size:clamp(21px,1.8vw,27px);line-height:1.42;letter-spacing:-.012em}
+  .note{font-size:13.5px!important;line-height:1.55!important;color:var(--n700);max-width:68ch}
+
+  /* full-bleed statements */
+  .state{position:relative;margin:0 0 110px;padding:clamp(90px,12vw,170px) var(--m);overflow:hidden;background:var(--n900);color:var(--n50)}
+  .state::before{content:"";position:absolute;inset:0;opacity:.5;
+    background-image:radial-gradient(circle,rgba(255,158,125,.9) 1.6px,transparent 2.2px);background-size:22px 22px;
+    -webkit-mask-image:radial-gradient(60% 90% at 82% 50%,#000,transparent 75%);mask-image:radial-gradient(60% 90% at 82% 50%,#000,transparent 75%)}
+  .state.light::before{background-image:radial-gradient(circle,rgba(173,80,71,.35) 1.6px,transparent 2.2px)}
+  .state .in{position:relative;max-width:1320px;margin:0 auto}
+  .state .mono{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#B8AFA6}
+  .state q{display:block;quotes:none;margin-top:28px;font-size:clamp(36px,5.4vw,92px);line-height:1;letter-spacing:-.045em;font-weight:500;max-width:19ch}
+  .state q em{font-style:normal;color:var(--delight)}
+  .state.light{background:color-mix(in srgb,var(--delight) 15%,white);color:var(--n900)}
+  .state.light .mono{color:var(--c-deep)}
+  .state.light q{font-size:clamp(30px,4vw,64px);max-width:24ch}
+  .state.light q em{color:var(--c-deep)}
+
+  /* research figures with dot bars */
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 22px}
+  .stat{border-radius:30px;padding:24px 24px 22px;background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.6));
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 0 0 1px rgba(33,31,28,.05),0 20px 50px -26px rgba(173,80,71,.4)}
+  .stat .mono{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--n700)}
+  .stat .row{margin-top:20px}
+  .stat .num{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .stat .num b{font-size:clamp(44px,4vw,64px);line-height:.9;letter-spacing:-.05em;font-weight:700;color:var(--c-deep)}
+  .stat .row.b .num b{font-size:clamp(26px,2.2vw,34px);color:#A39A91;font-weight:500}
+  .stat .num span{font-size:12px;color:var(--n700);text-align:right}
+  .dots{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin-top:12px}
+  .dots i{aspect-ratio:1;border-radius:50%;background:#EAE4DE;transform:scale(.5);transition:transform .5s cubic-bezier(.2,.8,.2,1),background .5s}
+  .dots i.f{background:var(--delight);transform:scale(1)}
+  .row.b .dots i.f{background:#B8AFA6}
+
+  /* situations */
+  .sits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+  .sit{position:relative;border-radius:28px;padding:26px 26px 24px;background:rgba(33,31,28,.035);transition:background .3s,transform .3s}
+  .sit:hover{background:color-mix(in srgb,var(--delight) 12%,white);transform:translateY(-2px)}
+  .sit .n{font-family:var(--mono);font-size:12px;color:var(--c-deep)}
+  .sit h3{margin:14px 0 10px;font-size:23px;letter-spacing:-.02em;font-weight:500}
+  .sit p{font-size:15.5px!important;line-height:1.55!important;margin:0!important;color:var(--n700)}
+
+  /* people and agents */
+  .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin:14px 0 18px;position:relative;isolation:isolate}
+  .duo::before{content:"";position:absolute;inset:-50px -30px;z-index:-1;filter:blur(46px);
+    background:radial-gradient(40% 60% at 25% 50%,rgba(255,158,125,.45),transparent 70%),radial-gradient(40% 60% at 75% 50%,rgba(101,160,254,.45),transparent 70%)}
+  .duo{grid-template-rows:auto repeat(5,auto)}
+  .col{display:grid;grid-row:1/7;grid-template-rows:subgrid;row-gap:0;border-radius:34px;padding:26px 30px 12px;background:linear-gradient(160deg,rgba(255,255,255,.84),rgba(255,255,255,.52));
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 18px 50px -26px rgba(33,31,28,.3);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5)}
+  .col h3{margin:0 0 12px;font-size:26px;letter-spacing:-.025em;font-weight:500;display:flex;align-items:center;gap:10px}
+  .col h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--delight)}
+  .col.ai h3::before{background:var(--calm)}
+  .col ul{display:contents;list-style:none;margin:0;padding:0}
+  .col li{display:flex;align-items:center;padding:16px 0;border-top:1px solid rgba(33,31,28,.08);font-size:15.5px;line-height:1.4}
+  .qs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 30px;padding:0;list-style:none}
+  .qs li{border-radius:999px;padding:10px 18px;background:#fff;box-shadow:0 0 0 1px rgba(33,31,28,.1);font-size:15px}
+  .qs li::before{content:"?";font-family:var(--mono);color:var(--c-deep);margin-right:8px}
+
+  /* method: a dotted path through four steps */
+  .steps{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:s}
+  .steps li{position:relative;border-radius:28px;padding:26px;background:rgba(33,31,28,.035)}
+  .steps .n{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--delight);color:#fff;font-family:var(--mono);font-size:13px}
+  .steps h3{margin:18px 0 10px;font-size:22px;font-weight:500;letter-spacing:-.02em}
+  .steps p{font-size:15.5px!important;line-height:1.55!important;margin:0!important;color:var(--n700)}
+
+  /* measures */
+  .measures{list-style:none;margin:10px 0 18px;padding:0}
+  .measures li{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.2fr);align-items:center;gap:12px;padding:20px 0;border-top:1px solid rgba(33,31,28,.1)}
+  .measures li:last-child{border-bottom:1px solid rgba(33,31,28,.1)}
+  .measures strong{font-size:18px;font-weight:500;letter-spacing:-.01em}
+  .measures .ar{color:var(--delight);font-size:20px;text-align:center}
+  .measures span{font-size:15.5px;color:var(--n700)}
+  .measures .hd{border-top:0;padding:0 0 10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--n700)}
+
+  .sources ol{margin:0 0 22px;padding-left:22px}
+  .sources li{font-size:13.5px;line-height:1.55;color:var(--n700);margin-bottom:10px}
+  .sources ol a{text-decoration:underline;text-underline-offset:2px}
+  .end{display:flex;gap:10px;flex-wrap:wrap;margin-top:44px}
+
+  @media (max-width:1000px){
+    .read{grid-template-columns:1fr}
+    .toc{display:none}
+  }
+  @media (max-width:760px){
+    .duo::before{inset:-50px 0}
+    .duo{grid-template-rows:none;gap:12px} .col{grid-row:auto;grid-template-rows:none;display:block} .col ul{display:block}
+    .stats,.sits,.duo,.steps,#start .sits{grid-template-columns:1fr}
+    .measures li{grid-template-columns:1fr;gap:6px}
+    .measures .ar{display:none}
+    .measures .hd{display:none}
+    .back{font-size:14px;padding:10px 16px 10px 10px}
+  }
+  @media (prefers-reduced-motion:reduce){ .dots i{transition:none} }
+</style>
+</head>
+<body class="art-page">
+
+<header id="hdr">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Alaniz Design, home"><img src="assets/logo/mark.svg" alt="" width="22" height="22"><span>Alaniz Design</span></a>
+    <button class="menu-btn mono" aria-expanded="false" aria-controls="nav-list">Menu</button>
+    <ul id="nav-list">
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="cta-mini">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="progress" aria-hidden="true"></div>
+  <a class="back" href="services.html#emotion"><i aria-hidden="true">←</i><span style="position:relative">Back to services</span></a>
+
+  <section class="hero hero--page hero--wide" aria-labelledby="page-title">
+    <canvas data-field="hero" data-motif="bloom" aria-hidden="true"></canvas>
+    <div class="spacer"></div>
+    <div class="grid bottom">
+      <p class="crumb mono rv">Services · Emotion</p>
+      <h1 id="page-title" class="rv">The business value of designing for emotion</h1>
+      <p class="lead rv">When products offer similar features, what makes people choose one, trust it and keep using it?</p>
+      <p class="meta mono rv"><span>Alaniz Design</span><span>6 min read</span></p>
+    </div>
+  </section>
+
+  <div class="read">
+    <div class="toc-space" aria-hidden="true"></div>
+    <nav class="toc hide" aria-label="On this page">
+      <span class="mono">On this page</span>
+      <ol>
+        <li><a href="#intro">Introduction</a></li>
+        <li><a href="#functionality">Functionality</a></li>
+        <li><a href="#research">The research</a></li>
+        <li><a href="#product-work">In product work</a></li>
+        <li><a href="#agents">People and AI agents</a></li>
+        <li><a href="#method">How to start</a></li>
+        <li><a href="#measure">Measure what matters</a></li>
+        <li><a href="#start">Where to start</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </nav>
+    <article class="story">
+      <section class="blk rv" id="intro">
+        <span class="k">Introduction</span>
+        <p class="big">AI has made it much faster to build digital products. Teams can generate interfaces, add features and ship new capabilities in weeks.</p>
+        <p>That's good news, with a side effect: more and more products now do the same things. Having the right features is becoming a weaker reason for people to choose yours.</p>
+      </section>
+    </article>
+  </div>
+
+  <section class="state" aria-label="The question for product teams">
+    <div class="in rv">
+      <span class="mono">The question for product teams is changing</span>
+      <q>When competing products offer similar functionality, what makes people <em>choose one, trust it and keep using it?</em></q>
+    </div>
+  </section>
+
+  <div class="read" style="margin-top:0">
+    <div class="toc-space" aria-hidden="true"></div>
+    <article class="story">
+      <section class="blk rv">
+        <p>Functionality still comes first. A product has to be useful, reliable and easy to use. But people also react to how it makes them feel: confident or unsure, in control or overwhelmed, reassured or frustrated. Those feelings shape how they judge the product and what they do next.</p>
+      </section>
+
+      <section class="blk rv" id="functionality">
+        <span class="k">01</span>
+        <h2>Functionality is the starting point</h2>
+        <p>Think of a user who finishes onboarding and never comes back. Or someone who completes a task but isn't sure they did it right. The feature works. The flow is usable. Yet something in the experience isn't giving that person a reason, or the confidence, to continue.</p>
+        <p>Your analytics can show where people drop off, which features they use and how long a task takes. They rarely show what that moment felt like, or why the feeling changed the decision.</p>
+        <p>That's the gap emotional design fills. It means understanding the feelings an experience creates, choosing which ones matter in that moment, and designing the interaction to support them. It doesn't mean making every screen delightful or making users happy at any cost.</p>
+        <!-- CASE STUDY: add Teresa's anonymised example here (3 to 5 sentences) when ready -->
+      </section>
+
+      <section class="blk rv" id="research">
+        <span class="k">02</span>
+        <h2>What the research tells us</h2>
+        <p>Emotion doesn't replace functional quality. But research shows it's what separates products people are merely satisfied with from products they feel attached to.</p>
+        <div class="stats">
+          <div class="stat"><span class="mono">Net Promoter Score (NPS)</span>
+            <div class="row a"><div class="num"><b data-count="67" data-unit="">67</b><span>Emotionally attached</span></div><div class="dots" data-fill="67"></div></div>
+            <div class="row b"><div class="num"><b data-count="31" data-unit="">31</b><span>Functionally satisfied</span></div><div class="dots" data-fill="31"></div></div>
+          </div>
+          <div class="stat"><span class="mono">Satisfaction</span>
+            <div class="row a"><div class="num"><b data-count="71" data-unit="">71</b><span>Emotionally attached</span></div><div class="dots" data-fill="71"></div></div>
+            <div class="row b"><div class="num"><b data-count="43" data-unit="">43</b><span>Functionally satisfied</span></div><div class="dots" data-fill="43"></div></div>
+          </div>
+          <div class="stat"><span class="mono">Retention</span>
+            <div class="row a"><div class="num"><b data-count="76" data-unit="%">76%</b><span>Emotionally attached</span></div><div class="dots" data-fill="76"></div></div>
+            <div class="row b"><div class="num"><b data-count="52" data-unit="%">52%</b><span>Functionally satisfied</span></div><div class="dots" data-fill="52"></div></div>
+          </div>
+        </div>
+        <p class="note">Ipsos compared customers who felt emotionally attached to a brand with customers who were only functionally satisfied, across sectors. The figures show a strong link, not the guaranteed result of a single design change. [1]</p>
+        <p style="margin-top:34px"><strong>Emotion also shows up in behaviour.</strong> Qualtrics XM Institute looked at 354 brands in 22 industries and found that how customers felt was more strongly linked than success or effort to whether they would trust a brand, forgive a mistake, buy again and recommend it. [2]</p>
+      </section>
+    </article>
+  </div>
+
+  <section class="state light" aria-label="The message">
+    <div class="in rv">
+      <span class="mono">The message</span>
+      <q>Emotion doesn't guarantee revenue. It is <em>part of how people judge products</em>, and it helps explain the behaviour product teams care about most.</q>
+    </div>
+  </section>
+
+  <div class="read" style="margin-top:0">
+    <div class="toc-space" aria-hidden="true"></div>
+    <article class="story">
+      <section class="blk rv" id="product-work">
+        <span class="k">03</span>
+        <h2>Where this shows up in product work</h2>
+        <p>Emotional experience becomes useful when you connect it to real moments in your product. Here are four you'll recognise.</p>
+        <div class="sits">
+          <div class="sit"><span class="n">a</span><h3>Onboarding</h3><p>A new user understands the steps but isn't sure they're setting things up correctly. Clear progress, useful feedback and some reassurance can matter as much as removing steps.</p></div>
+          <div class="sit"><span class="n">b</span><h3>Complex workflows</h3><p>A user gets through the process but feels overwhelmed by choices or worried about making a costly mistake. Guidance, a way to undo and clear consequences build confidence and control.</p></div>
+          <div class="sit"><span class="n">c</span><h3>AI recommendations</h3><p>The system makes a strong recommendation, but the user can't tell why it was made or whether to trust it. Explanation, evidence and the right amount of control become part of the experience.</p></div>
+          <div class="sit"><span class="n">d</span><h3>Agent-led actions</h3><p>The agent finishes the task, but the person still needs to know what it did, what information it used and how to step in. A finished task isn't the same as a good experience.</p></div>
+        </div>
+      </section>
+
+      <section class="blk rv" id="agents">
+        <span class="k">04</span>
+        <h2>The new design challenge: people and AI agents</h2>
+        <p>AI is changing how products are used, as well as how they're built. More products now include assistants and agents that read information, make recommendations and act on a person's behalf.</p>
+        <p>That gives you two sets of requirements. People bring goals, context, emotions and expectations. Agents need reliable information, clear instructions, permissions and predictable ways to interact with the product. Agents don't have feelings. The emotional side belongs to the people who use them, rely on them or hand tasks to them.</p>
+        <div class="duo">
+          <div class="col"><h3>Human users</h3><ul>
+            <li>Feel emotions</li><li>Need trust and confidence</li><li>Read meaning and context</li><li>Have cognitive and emotional needs</li><li>Decide based on experience</li></ul></div>
+          <div class="col ai"><h3>AI agents</h3><ul>
+            <li>Don't have feelings</li><li>Need reliable information and predictable interfaces</li><li>Read structured information and instructions</li><li>Have task, context and execution requirements</li><li>Act on objectives and constraints</li></ul></div>
+        </div>
+        <p style="margin-top:34px">This raises practical questions for every team shipping AI features:</p>
+        <ul class="qs">
+          <li>When should the agent ask before acting?</li><li>Can the user review or undo what it did?</li><li>Does the product show when it's unsure?</li><li>Is it clear what the agent can access?</li><li>Does the person stay in control of the decisions that matter?</li>
+        </ul>
+        <p>Research backs this up. In a 2024 study, people trusted AI assistants more when they could change what the assistant did. [3] Another study found people were less willing to hand over a task when the system took it on without being asked, especially when they felt they had little control. [4] The lesson for design: autonomy is not the same as permission.</p>
+      </section>
+
+      <section class="blk rv" id="method">
+        <span class="k">05</span>
+        <h2>How to bring emotion into your product decisions</h2>
+        <ol class="steps">
+          <li><span class="n">1</span><h3>Map how it feels today</h3><p>Add an emotional layer to your journey map: where do people feel confident, unsure, frustrated or relieved? Find out by talking to users about specific moments. An expert review of the interface can only guess.</p></li>
+          <li><span class="n">2</span><h3>Choose the feelings that matter</h3><p>For each key moment, pick the one or two feelings you want people to have, or to avoid. These needs often point to opportunities that feature requests never surface.</p></li>
+          <li><span class="n">3</span><h3>Design for them</h3><p>Turn what you learned into concepts, requirements and interaction principles. For AI features, design for control, transparency, permissions and recovery, as well as task success.</p></li>
+          <li><span class="n">4</span><h3>Test the result</h3><p>Pair what users tell you with product metrics that reflect real value. A short question at the right moment, such as "How confident do you feel about this?", can sit next to your usual data.</p></li>
+        </ol>
+      </section>
+
+      <section class="blk rv" id="measure">
+        <span class="k">06</span>
+        <h2>Measure what matters</h2>
+        <p>Connect emotional outcomes to product behaviour, so they sit next to your other metrics instead of replacing them.</p>
+        <ul class="measures">
+          <li class="hd"><span>Design intention</span><span></span><span>What to measure</span></li>
+          <li><strong>Build confidence in an AI action</strong><span class="ar">→</span><span>Delegation acceptance, overrides, perceived control</span></li>
+          <li><strong>Reduce uncertainty in a complex task</strong><span class="ar">→</span><span>Task completion, abandonment, support escalation</span></li>
+          <li><strong>Make an experience more satisfying</strong><span class="ar">→</span><span>Repeat use, qualitative feedback, task success</span></li>
+          <li><strong>Strengthen product preference</strong><span class="ar">→</span><span>Preference tests, referrals, willingness to pay</span></li>
+        </ul>
+        <p>More engagement isn't always better. A product that helps someone finish a task quickly may create more value by taking less of their time.</p>
+      </section>
+
+      <section class="blk rv" id="start">
+        <span class="k">Next step</span>
+        <h2>Where to start</h2>
+        <p>If you want to know how your product makes people feel, there are three ways I can help.</p>
+        <div class="sits">
+          <div class="sit"><span class="n">Assess</span><h3>Emotional Experience Assessment</h3><p>Shows where your current experience builds or breaks confidence.</p></div>
+          <div class="sit"><span class="n">Discover</span><h3>Emotion-Driven Innovation Workshop</h3><p>Helps your team find new product opportunities in what people want to feel.</p></div>
+          <div class="sit"><span class="n">Build</span><h3>Emotion-Informed Product Development</h3><p>Brings those insights into requirements and design decisions.</p></div>
+        </div>
+        <div class="end"><a class="btn btn-ink btn-lg" href="contact.html?topic=emotion">Let's talk about your product <span class="ar">→</span></a></div>
+      </section>
+    <section class="blk sources rv" id="sources">
+      <span class="k">Sources &amp; research notes</span>
+      <div>
+        <ol>
+          <li>Ipsos, <em>CX Global Insights 2025</em>, p. 7. Comparison of emotionally attached, functionally satisfied and unfulfilled customer groups. NPS: 67 vs 31; satisfaction: 71 vs 43; retention: 76% vs 52%.</li>
+          <li>Qualtrics XM Institute, Isabelle Zdatny and Talia Quaadgras, “How to capture the untapped financial value of customer emotions,” 17 September 2026. Analysis of 354 brands across 22 industries.</li>
+          <li>Cvetkovic, A. et al. (2024). “Do We Trust Artificially Intelligent Assistants at Work? An Experimental Study.” <em>Human Behavior and Emerging Technologies</em>. N=828. DOI: <a href="https://doi.org/10.1155/2024/1602237" target="_blank" rel="noopener">10.1155/2024/1602237</a>.</li>
+          <li>Adam, M. et al. (2024). “Navigating autonomy and control in human-AI delegation: User responses to technology- versus user-invoked task allocation.” <em>Decision Support Systems</em>, 180, 114193. DOI: <a href="https://doi.org/10.1016/j.dss.2024.114193" target="_blank" rel="noopener">10.1016/j.dss.2024.114193</a>.</li>
+        </ol>
+        <p class="note"><strong>A note on the evidence:</strong> these studies show strong links and specific experimental results. They don't promise a fixed increase in revenue, retention or conversion from emotional design, and several cover customer experience across sectors, not only digital products. The comparison of people and agents is a design framework, and the measures are starting points to test.</p>
+      </div>
+    </section>
+    </article>
+  </div>
+
+  <section class="contact" aria-labelledby="contact-title" style="margin-top:120px">
+    <canvas data-field="contact" aria-hidden="true"></canvas>
+    <div class="grid">
+      <span class="k mono" data-keepclear>Contact</span>
+      <h2 id="contact-title" data-keepclear>Have a product challenge in mind?</h2>
+      <div class="act" data-keepclear>
+        <a class="btn btn-ink btn-lg" href="contact.html">Get in touch <span class="ar">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="ft">
+    <p class="tl">Designing<br>better futures.</p>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/teresa-alaniz" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://theemotionbrief.substack.com/" target="_blank" rel="noopener">The Emotion Brief</a></li>
+      <li><a href="https://getawa.app" target="_blank" rel="noopener">Awa</a></li>
+    </ul>
+  </div>
+  <div class="fb">
+    <a class="brand stack" href="index.html" aria-label="Alaniz Design, home"><img src="assets/logo/mark.svg" alt="" width="34" height="34"><span>Alaniz<em>Design</em></span></a>
+    <div class="lg"><span>© <span data-year>2026</span> Alaniz Design · KvK 42219595</span><a href="privacy.html">Privacy</a></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const bar = document.querySelector('.progress'), story = document.querySelectorAll('.story');
+  const onScroll = () => { const h = document.documentElement; const p = h.scrollTop / Math.max(1, h.scrollHeight - innerHeight); bar.style.transform = `scaleX(${Math.min(1, p)})`; };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  // the back button switches to light text over the dark band
+  const back = document.querySelector('.back'), darks = [...document.querySelectorAll('.state:not(.light)')];
+  const tone = () => { const r = back.getBoundingClientRect(), y = r.top + r.height / 2; back.classList.toggle('dark', darks.some(d => { const b = d.getBoundingClientRect(); return b.top < y && b.bottom > y; })); };
+  addEventListener('scroll', tone, { passive: true }); addEventListener('resize', tone); tone();
+  // the back button appears once the introduction comes into view
+  const intro = document.getElementById('intro');
+  // and rests just above the dark footer
+  const foot = document.querySelector('footer');
+  const reveal = () => { back.classList.toggle('show', intro.getBoundingClientRect().top < innerHeight * .9); back.style.marginBottom = Math.max(0, innerHeight - foot.getBoundingClientRect().top) + 'px'; };
+  addEventListener('scroll', reveal, { passive: true }); addEventListener('resize', reveal); reveal();
+  // contents: highlight the section being read
+  const links = [...document.querySelectorAll('.toc a')], secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const mark = () => { let cur = 0; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = i; }); links.forEach((a, i) => a.classList.toggle('on', i === cur)); };
+  const toc = document.querySelector('.toc'), blockers = [...document.querySelectorAll('.hero, .state, .contact, footer')];
+  const hideToc = () => { const y = 260; toc.classList.toggle('hide', blockers.some(b => { const r = b.getBoundingClientRect(); return r.top < y + 260 && r.bottom > 110; })); };
+  addEventListener('scroll', () => { mark(); hideToc(); }, { passive: true }); addEventListener('resize', hideToc); mark(); hideToc();
+  // dot bars and counting figures
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.dots').forEach(d => { for (let i = 0; i < 20; i++) d.appendChild(document.createElement('i')); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target);
+    e.target.querySelectorAll('.dots').forEach(d => { const n = Math.round(+d.dataset.fill / 5); [...d.children].forEach((c, i) => { if (i < n) setTimeout(() => c.classList.add('f'), still ? 0 : i * 45); }); });
+    e.target.querySelectorAll('[data-count]').forEach(b => { const to = +b.dataset.count, u = b.dataset.unit, t0 = performance.now(), dur = still ? 0 : 1100;
+      const tick = t => { const k = dur ? Math.min(1, (t - t0) / dur) : 1, v = Math.round(to * (1 - Math.pow(1 - k, 3))); b.textContent = v + u; if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); setTimeout(() => b.textContent = to + u, dur + 300); });
+  }), { threshold: .35 });
+  document.querySelectorAll('.stat').forEach(s => io.observe(s));
+})();
+</script>
+<script src="assets/site.js?v=25"></script>
+</body>
+</html>
