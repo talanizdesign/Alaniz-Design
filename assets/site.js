@@ -549,3 +549,12 @@
     let to; addEventListener('resize', () => { clearTimeout(to); to = setTimeout(() => { share(); tones.forEach(h => h.resize()); }, 150); });
   });
 })();
+
+/* footer: the studio's local time, always Amsterdam */
+(() => {
+  const t = document.querySelector('[data-clock]'); if (!t) return;
+  const f = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Amsterdam', hour: 'numeric', minute: '2-digit' });
+  const show = () => { t.textContent = f.format(new Date()); setTimeout(show, 60000 - Date.now() % 60000 + 50); };
+  show(); t.closest('div').hidden = false;
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) t.textContent = f.format(new Date()); });
+})();

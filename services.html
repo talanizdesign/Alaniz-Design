@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/logo/favicon.ico?v=2" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/site.css?v=29">
+<link rel="stylesheet" href="assets/site.css?v=32">
 <style>
   /* ---------- page intro ---------- */
   .intro{padding:140px var(--m) 48px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--gap);align-items:end}
@@ -212,11 +212,15 @@
   </div>
   <div class="fb">
     <a class="brand stack" href="index.html" aria-label="Alaniz Design, home"><img src="assets/logo/mark.svg" alt="" width="34" height="34"><span>Alaniz<em>Design</em></span></a>
+    <dl class="where">
+      <div hidden><dt class="mono">Local time</dt><dd><time data-clock></time></dd></div>
+      <div><dt class="mono">Area</dt><dd>Amsterdam area</dd></div>
+    </dl>
     <div class="lg"><span>© <span data-year>2026</span> Alaniz Design · KvK 42219595</span><a href="privacy.html">Privacy</a></div>
   </div>
 </footer>
 
-<script src="assets/site.js?v=25"></script>
+<script src="assets/site.js?v=26"></script>
 <script>
 /* Card headers: the same dot field as the home page hero, in each service's palette.
    Dots part and swell around the cursor; a slow invisible visitor keeps them alive when idle. */
